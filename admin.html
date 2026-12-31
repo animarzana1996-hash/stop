@@ -171,11 +171,7 @@
     .field textarea { min-height: 76px; resize: vertical; }
     .hint { font-size: 0.73rem; color: var(--muted); }
 
-    .sku-row {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
+    .sku-row { display: flex; gap: 6px; align-items: center; }
 
     .color-dots {
       display: inline-flex;
@@ -248,13 +244,14 @@
       color: var(--muted);
       font-weight: 800;
     }
-    .thumb {
+    .thumb, .inv-thumb {
       width: 48px;
       height: 58px;
       object-fit: cover;
       border-radius: 8px;
       border: 1px solid var(--line);
       background: var(--pink-soft);
+      display: block;
     }
     .pill {
       display: inline-block;
@@ -294,7 +291,7 @@
     }
     .inv-modal-backdrop.open { display: flex; }
     .inv-modal-panel {
-      width: min(1040px, 96vw);
+      width: min(1080px, 96vw);
       max-height: 90vh;
       overflow-y: auto;
       background: var(--white);
@@ -322,10 +319,27 @@
     }
 
     @media print {
-      .topbar, .layout, .toast, .inv-modal-backdrop:not(.printing) { display: none !important; }
-      body { background: #fff !important; padding: 0 !important; }
-      .stats-grid { margin: 0 0 14px 0 !important; gap: 8px !important; }
-      .stat-card { box-shadow: none !important; border-color: #ccc !important; padding: 8px 12px !important; }
+      .topbar, .layout, .toast, .no-print, .inv-modal-backdrop:not(.printing) {
+        display: none !important;
+      }
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+        color: #111 !important;
+      }
+      .container { max-width: 100% !important; padding: 0 !important; }
+      .stats-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        margin: 0 0 14px 0 !important;
+        gap: 8px !important;
+      }
+      .stat-card {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+        padding: 8px 12px !important;
+        break-inside: avoid;
+      }
       .inv-print-header { display: block !important; margin-bottom: 10px; }
       .inv-modal-backdrop.printing {
         position: static !important;
@@ -334,6 +348,7 @@
         padding: 0 !important;
       }
       .inv-modal-panel {
+        display: block !important;
         max-height: none !important;
         overflow: visible !important;
         box-shadow: none !important;
@@ -341,7 +356,17 @@
         padding: 0 !important;
         width: 100% !important;
       }
-      .no-print { display: none !important; }
+      .table-wrap { overflow: visible !important; }
+      table { width: 100% !important; border-collapse: collapse !important; }
+      th, td { border: 1px solid #ddd !important; padding: 6px 8px !important; font-size: 0.8rem !important; }
+      tr { break-inside: avoid; page-break-inside: avoid; }
+      .inv-thumb {
+        width: 44px !important;
+        height: 54px !important;
+        border-radius: 6px !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
     }
   </style>
 </head>
@@ -556,6 +581,7 @@
           <table>
             <thead>
               <tr>
+                <th>Img</th>
                 <th>SKU</th>
                 <th>Producto</th>
                 <th>Categoría</th>
@@ -703,6 +729,7 @@
         products = local;
         renderStats();
         renderTable();
+        renderInventoryModal();
         resetForm();
         return;
       }
@@ -718,6 +745,7 @@
       } catch {}
       renderStats();
       renderTable();
+      renderInventoryModal();
       resetForm();
     }
 
@@ -796,6 +824,7 @@
       $('inventoryModalBody').innerHTML = rows.length
         ? rows.map(p => `
             <tr>
+              <td><img class="inv-thumb" src="${escapeHTML(p.image || FALLBACK_IMG)}" alt="${escapeHTML(p.name)}" onerror="this.src='${FALLBACK_IMG}'" /></td>
               <td>${escapeHTML(p.sku || p.id)}</td>
               <td><strong>${escapeHTML(p.name)}</strong></td>
               <td>${escapeHTML(p.category)}</td>
@@ -805,7 +834,7 @@
               <td>${formatPrice(p.price)}</td>
             </tr>
           `).join('')
-        : '<tr><td colspan="7" style="color:var(--muted);padding:14px;">Sin productos en esta categoría.</td></tr>';
+        : '<tr><td colspan="8" style="color:var(--muted);padding:14px;">Sin productos en esta categoría.</td></tr>';
     }
 
     function openInventoryModal() {
@@ -824,9 +853,12 @@
     function printInventory(fromModal = false) {
       renderInventoryModal();
       const m = $('inventoryModal');
-      if (fromModal) m.classList.add('printing');
+      m.classList.add('printing');
       window.print();
-      if (fromModal) m.classList.remove('printing');
+      m.classList.remove('printing');
+      if (!fromModal && !m.classList.contains('open')) {
+        m.setAttribute('aria-hidden', 'true');
+      }
     }
 
     function resetForm() {
@@ -883,6 +915,7 @@
       saveProducts();
       renderStats();
       renderTable();
+      renderInventoryModal();
       showToast('Producto duplicado');
     }
 
@@ -894,6 +927,7 @@
       saveProducts();
       renderStats();
       renderTable();
+      renderInventoryModal();
       showToast('Producto eliminado');
     }
 
@@ -904,6 +938,7 @@
       saveProducts();
       renderStats();
       renderTable();
+      renderInventoryModal();
     }
 
     function exportJson() {
@@ -920,27 +955,12 @@
     document.addEventListener('DOMContentLoaded', () => {
       loadInitial();
 
-      $('prodCategory').addEventListener('change', () => {
-        if (!$('prodId').value) $('prodSku').value = generateDefaultSku($('prodCategory').value);
-      });
-      $('regenSkuBtn').addEventListener('click', () => {
-        $('prodSku').value = generateDefaultSku($('prodCategory').value);
-      });
-      $('prodColors').addEventListener('input', renderColorsPreview);
-
-      $('prodImage').addEventListener('input', e => {
-        $('imgPreview').src = e.target.value.trim() || FALLBACK_IMG;
-      });
-      $('imgPreview').addEventListener('error', () => {
-        $('imgPreview').src = FALLBACK_IMG;
-      });
-
       $('productForm').addEventListener('submit', e => {
         e.preventDefault();
         const existingId = $('prodId').value.trim();
         const name = $('prodName').value.trim();
         const category = $('prodCategory').value;
-        const sku = $('prodSku').value.trim() || generateDefaultSku(category);
+        const sku = ($('prodSku').value || '').trim() || generateDefaultSku(category);
         const item = {
           id: existingId || slugifyId(name, sku),
           sku,
@@ -951,75 +971,91 @@
           stock: Math.max(0, Math.floor(Number($('prodStock').value) || 0)),
           sizes: parseList($('prodSizes').value),
           colors: parseList($('prodColors').value),
-          image: $('prodImage').value.trim() || FALLBACK_IMG,
+          image: ($('prodImage').value || '').trim() || FALLBACK_IMG,
           images: parseList($('prodExtraImages').value),
           description: $('prodDesc').value.trim(),
           features: parseList($('prodFeatures').value)
         };
 
         if (existingId) {
-          const idx = products.findIndex(p => p.id === existingId);
-          if (idx !== -1) products[idx] = item;
-          else products.unshift(item);
+          products = products.map(p => p.id === existingId ? item : p);
           showToast('Producto actualizado');
         } else {
           products.unshift(item);
-          showToast('Producto agregado');
+          showToast('Producto guardado');
         }
 
         saveProducts();
         renderStats();
         renderTable();
+        renderInventoryModal();
         resetForm();
       });
 
-      $('cancelEditBtn').addEventListener('click', resetForm);
-      $('searchInput').addEventListener('input', renderTable);
-      $('filterCatSelect').addEventListener('change', renderTable);
-      $('exportJsonBtn').addEventListener('click', exportJson);
-
-      $('viewInventoryBtn')?.addEventListener('click', openInventoryModal);
-      $('closeInventoryModalBtn')?.addEventListener('click', closeInventoryModal);
-      $('inventoryModal')?.addEventListener('click', e => { if (e.target === $('inventoryModal')) closeInventoryModal(); });
-      $('invCatFilter')?.addEventListener('change', renderInventoryModal);
-      $('printInventoryBtn')?.addEventListener('click', () => printInventory(false));
-      $('modalPrintBtn')?.addEventListener('click', () => printInventory(true));
-
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && $('inventoryModal')?.classList.contains('open')) {
-          closeInventoryModal();
+      $('prodCategory').addEventListener('change', () => {
+        if (!$('prodId').value) {
+          $('prodSku').value = generateDefaultSku($('prodCategory').value);
         }
       });
+      $('regenSkuBtn').addEventListener('click', () => {
+        $('prodSku').value = generateDefaultSku($('prodCategory').value);
+      });
+      $('prodColors').addEventListener('input', renderColorsPreview);
+      $('prodImage').addEventListener('input', () => {
+        $('imgPreview').src = ($('prodImage').value || '').trim() || FALLBACK_IMG;
+      });
+      $('imgPreview').addEventListener('error', () => {
+        $('imgPreview').src = FALLBACK_IMG;
+      });
+      $('cancelEditBtn').addEventListener('click', resetForm);
+
+      $('searchInput').addEventListener('input', renderTable);
+      $('filterCatSelect').addEventListener('change', renderTable);
+      $('invCatFilter').addEventListener('change', renderInventoryModal);
+
+      $('viewInventoryBtn').addEventListener('click', openInventoryModal);
+      $('closeInventoryModalBtn').addEventListener('click', closeInventoryModal);
+      $('inventoryModal').addEventListener('click', e => {
+        if (e.target === $('inventoryModal')) closeInventoryModal();
+      });
+      $('printInventoryBtn').addEventListener('click', () => printInventory(false));
+      $('modalPrintBtn').addEventListener('click', () => printInventory(true));
+
+      $('exportJsonBtn').addEventListener('click', exportJson);
 
       $('importJsonInput').addEventListener('change', async e => {
         const file = e.target.files?.[0];
         if (!file) return;
         try {
-          const text = await file.text();
-          const parsed = JSON.parse(text);
-          if (!Array.isArray(parsed)) throw new Error('JSON debe ser un array');
+          const parsed = JSON.parse(await file.text());
+          if (!Array.isArray(parsed)) throw new Error('Debe ser un array JSON');
           products = parsed;
           saveProducts();
           renderStats();
           renderTable();
-          resetForm();
-          showToast(`Importados ${parsed.length} productos`);
+          renderInventoryModal();
+          showToast(`Importados ${products.length} productos`);
         } catch {
-          alert('No se pudo importar el JSON. Verificá que sea un arreglo válido de productos.');
-        } finally {
-          e.target.value = '';
+          showToast('Archivo JSON inválido');
         }
+        e.target.value = '';
       });
 
       $('clearAllBtn').addEventListener('click', () => {
         if (!products.length) return;
-        if (!confirm('¿Vaciar todo el inventario?')) return;
+        if (!confirm('¿Vaciar todos los productos del inventario?')) return;
         products = [];
         saveProducts();
         renderStats();
         renderTable();
-        resetForm();
+        renderInventoryModal();
         showToast('Inventario vaciado');
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && $('inventoryModal').classList.contains('open')) {
+          closeInventoryModal();
+        }
       });
     });
   </script>
