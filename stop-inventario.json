@@ -1,0 +1,142 @@
+[
+  {
+    "id": "stop-ves-01-l2kz",
+    "sku": "STOP-VES-01",
+    "name": "Vestido Black Glam",
+    "category": "Vestidos",
+    "tag": "",
+    "price": 35000,
+    "stock": 5,
+    "sizes": [
+      "M"
+    ],
+    "colors": [
+      "NEGRO"
+    ],
+    "image": "imagenes/12.png",
+    "images": [
+      "imagenes/11.png"
+    ],
+    "description": "- Vestido corto estilo mini.\n- Escote strapless (sin tirantes).\n- Diseño ajustado al cuerpo.\n- Aberturas en la cintura estilo cut out.\n- Detalle de tul semitransparente.\n- Falda con efecto drapeado.\n- Lazo lateral con caída asimétrica.",
+    "features": []
+  },
+  {
+    "id": "stop-abr-01-b207",
+    "sku": "STOP-ABR-01",
+    "name": "Botas Biker Rock",
+    "category": "Calzados",
+    "tag": "",
+    "price": 90000,
+    "stock": 5,
+    "sizes": [
+      "37",
+      "38"
+    ],
+    "colors": [
+      "marron"
+    ],
+    "image": "imagenes/10.png",
+    "images": [],
+    "description": "",
+    "features": []
+  },
+  {
+    "id": "stop-cal-01-90a9",
+    "sku": "STOP-CAL-01",
+    "name": "Botas Glam Bordeaux",
+    "category": "Calzados",
+    "tag": "",
+    "price": 80000,
+    "stock": 5,
+    "sizes": [
+      "36",
+      "37"
+    ],
+    "colors": [
+      "bordo"
+    ],
+    "image": "imagenes/09.png",
+    "images": [],
+    "description": "",
+    "features": [
+      "- Diseño de caña alta.",
+      "- Acabado símil cuero brillante.",
+      "- Tiras cruzadas con tachas metálicas.",
+      "- Taco alto",
+      "ancho y cuadrado."
+    ]
+  },
+  {
+    "id": "stop-car-04-4m35",
+    "sku": "STOP-CAR-04",
+    "name": "Cartera Urban Style",
+    "category": "Carteras",
+    "tag": "",
+    "price": 55000,
+    "stock": 5,
+    "sizes": [],
+    "colors": [
+      "blanco",
+      "celeste"
+    ],
+    "image": "imagenes/08.png",
+    "images": [],
+    "description": "- Diseño rectangular con solapa frontal.\n- Acabado símil cuero.\n- Hebilla metálica plateada de gran tamaño.\n- Detalles de ojales metálicos.\n- Asa ancha y corta para llevar al hombro.",
+    "features": []
+  },
+  {
+    "id": "stop-car-03-2a14",
+    "sku": "STOP-CAR-03",
+    "name": "Cartera Chic Camila",
+    "category": "Carteras",
+    "tag": "",
+    "price": 65000,
+    "stock": 5,
+    "sizes": [],
+    "colors": [
+      "negro",
+      "marron"
+    ],
+    "image": "imagenes/07.png",
+    "images": [],
+    "description": "- Diseño rectangular estilo baguette.\n- Acabado símil cuero brillante.\n- Solapa frontal con aplique metálico plateado.\n- Asa corta con detalles de nudos laterales.\n- Estilo clásico, moderno y sofisticado.",
+    "features": []
+  },
+  {
+    "id": "stop-car-02-z32k",
+    "sku": "STOP-CAR-02",
+    "name": "Cartera Chic Elegance",
+    "category": "Carteras",
+    "tag": "",
+    "price": 70000,
+    "stock": 5,
+    "sizes": [],
+    "colors": [
+      "rosa",
+      "marron",
+      "negro",
+      "gris"
+    ],
+    "image": "imagenes/06.png",
+    "images": [],
+    "description": "- Diseño rectangular, moderno y sofisticado.\n- Acabado símil cuero.\n- Broche frontal con detalle metálico plateado.\n- Asa corta con detalles de nudos laterales.\n- Formato compacto y práctico.",
+    "features": []
+  },
+  {
+    "id": "stop-car-01-bz47",
+    "sku": "STOP-CAR-01",
+    "name": "Cartera Glam Strass",
+    "category": "Carteras",
+    "tag": "",
+    "price": 60000,
+    "stock": 5,
+    "sizes": [],
+    "colors": [
+      "Negro"
+    ],
+    "image": "imagenes/05.png",
+    "images": [],
+    "description": "- Apliques de strass plateado.\n- Emblema ovalado con cristales brillantes.\n- Asa corta para llevar al hombro.\n- Diseño compacto, moderno y elegante.",
+    "features": []
+  }
+]
