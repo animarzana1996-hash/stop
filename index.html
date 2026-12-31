@@ -291,6 +291,26 @@
       background: var(--plum);
       transform: translateY(-2px);
     }
+    @media (max-width: 640px) {
+      .hero-banner-full {
+        display: grid;
+        gap: 10px;
+        padding: 12px;
+        background: var(--white);
+      }
+      .hero-banner-full img {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        object-fit: contain;
+        border-radius: 14px;
+      }
+      .hero-banner-cta {
+        position: static;
+        width: 100%;
+        justify-content: center;
+      }
+    }
 
     .reels-carousel-wrap,
     .looks-carousel-wrap {
@@ -399,7 +419,6 @@
       transition: transform 0.35s ease;
     }
     .look-photo-btn:hover img { transform: scale(1.04); }
-    .look-photo-meta { display: none; }
 
     .cat-strip {
       background: var(--pink-strip);
@@ -1251,13 +1270,11 @@
 
   <main id="top">
     <div id="storeHomeView">
-      <!-- 1. Banner de portada -->
       <section class="hero-banner-full" aria-label="Portada STOP">
         <img src="imagenes/portada01.jpeg" alt="Portada STOP — Nueva temporada, tu estilo tu regla" />
         <button class="hero-banner-cta" type="button" onclick="scrollToCatalog()">Ver catálogo →</button>
       </section>
 
-      <!-- 2. Videos (limpios, sin observación abajo) -->
       <section class="section" id="reels-stop">
         <div class="container section-wide">
           <div class="reels-carousel-wrap">
@@ -1265,16 +1282,16 @@
 
             <div class="reels-track" id="reelsTrack">
               <article class="reel-card">
-                <video class="reel-video" src="imagenes/01.mp4" poster="imagenes/01.png" autoplay muted loop playsinline controls preload="metadata"></video>
-              </article>
-              <article class="reel-card">
-                <video class="reel-video" src="imagenes/02.mp4" poster="imagenes/02.png" autoplay muted loop playsinline controls preload="metadata"></video>
-              </article>
-              <article class="reel-card">
                 <video class="reel-video" src="imagenes/04.mp4" poster="imagenes/04.png" autoplay muted loop playsinline controls preload="metadata"></video>
               </article>
               <article class="reel-card">
-                <video class="reel-video" src="imagenes/05.mp4" poster="imagenes/04.png" autoplay muted loop playsinline controls preload="metadata"></video>
+                <video class="reel-video" src="imagenes/05.mp4" poster="imagenes/05.png" autoplay muted loop playsinline controls preload="metadata"></video>
+              </article>
+              <article class="reel-card">
+                <video class="reel-video" src="imagenes/04.mp4" poster="imagenes/06.png" autoplay muted loop playsinline controls preload="metadata"></video>
+              </article>
+              <article class="reel-card">
+                <video class="reel-video" src="imagenes/05.mp4" poster="imagenes/07.png" autoplay muted loop playsinline controls preload="metadata"></video>
               </article>
             </div>
 
@@ -1283,12 +1300,11 @@
         </div>
       </section>
 
-      <!-- 3. Imágenes 01, 02, 03, 04 en carrusel automático (sin letras debajo) -->
-      <section class="section" id="looks-01-04" style="padding-top:0;">
+      <section class="section" id="looks-04-07" style="padding-top:0;">
         <div class="container section-wide">
           <div class="section-head">
             <div>
-              <h2 class="section-title">Looks 01 a 04</h2>
+              <h2 class="section-title">Looks de temporada</h2>
               <p class="section-sub">Tocá cualquiera de las fotos para ampliar el detalle.</p>
             </div>
           </div>
@@ -1298,26 +1314,26 @@
 
             <div class="looks-track" id="looksTrack">
               <article class="look-photo-card">
-                <button class="look-photo-btn" type="button" onclick="openPreviewLightbox('imagenes/01.png', 'Look 01')" aria-label="Ampliar Look 01">
-                  <img src="imagenes/01.png" alt="Look STOP 01" loading="eager" />
-                </button>
-              </article>
-
-              <article class="look-photo-card">
-                <button class="look-photo-btn" type="button" onclick="openPreviewLightbox('imagenes/02.png', 'Look 02')" aria-label="Ampliar Look 02">
-                  <img src="imagenes/02.png" alt="Look STOP 02" loading="eager" />
-                </button>
-              </article>
-
-              <article class="look-photo-card">
-                <button class="look-photo-btn" type="button" onclick="openPreviewLightbox('imagenes/03.png', 'Look 03')" aria-label="Ampliar Look 03">
-                  <img src="imagenes/03.png" alt="Look STOP 03" loading="eager" />
-                </button>
-              </article>
-
-              <article class="look-photo-card">
                 <button class="look-photo-btn" type="button" onclick="openPreviewLightbox('imagenes/04.png', 'Look 04')" aria-label="Ampliar Look 04">
                   <img src="imagenes/04.png" alt="Look STOP 04" loading="eager" />
+                </button>
+              </article>
+
+              <article class="look-photo-card">
+                <button class="look-photo-btn" type="button" onclick="openPreviewLightbox('imagenes/05.png', 'Look 05')" aria-label="Ampliar Look 05">
+                  <img src="imagenes/05.png" alt="Look STOP 05" loading="eager" />
+                </button>
+              </article>
+
+              <article class="look-photo-card">
+                <button class="look-photo-btn" type="button" onclick="openPreviewLightbox('imagenes/06.png', 'Look 06')" aria-label="Ampliar Look 06">
+                  <img src="imagenes/06.png" alt="Look STOP 06" loading="eager" />
+                </button>
+              </article>
+
+              <article class="look-photo-card">
+                <button class="look-photo-btn" type="button" onclick="openPreviewLightbox('imagenes/07.png', 'Look 07')" aria-label="Ampliar Look 07">
+                  <img src="imagenes/07.png" alt="Look STOP 07" loading="eager" />
                 </button>
               </article>
             </div>
@@ -1327,7 +1343,6 @@
         </div>
       </section>
 
-      <!-- 4. Categorías y productos cargados desde el admin -->
       <section class="cat-strip">
         <div class="container">
           <div class="cat-grid" id="categoryCards"></div>
@@ -1362,7 +1377,7 @@
               <p>Combiná tus prendas con nuestra línea de calzados, carteras y accesorios.</p>
               <button class="btn-pill" type="button" onclick="filterByCategory('Calzados')">Ver calzados</button>
             </div>
-            <img src="imagenes/01.png" alt="Calzados y outfits STOP" style="width:92px;height:92px;object-fit:cover;border-radius:14px;" />
+            <img src="imagenes/09.png" alt="Calzados y outfits STOP" style="width:92px;height:92px;object-fit:cover;border-radius:14px;" />
           </div>
           <div class="editorial-card" id="nosotros">
             <div>
@@ -1723,7 +1738,7 @@
         const data = await res.json();
         if (!Array.isArray(data)) throw new Error('Formato inválido');
         saveStorage(publicCacheKey, data);
-        if (Array.isArray(adminSaved) && adminSaved.length) return adminSaved;
+        saveStorage(STORAGE_KEY, data);
         return data;
       } catch (e) {
         console.warn('No se pudo cargar stop-inventario.json:', e);
@@ -2367,3 +2382,4 @@
   </script>
 </body>
 </html>
+```[cite: 2, 3, 6]
